@@ -1,10 +1,12 @@
 """Limpa os 18 preditores do BRFSS e prepara o alvo de três classes.
 
-As ausências aguardam preenchimento ajustado somente no treino.
+Preenchimentos aprendidos em 80% de treino estratificado, com semente 42.
 """
 
 from pathlib import Path
 import pandas as pd
+from sklearn.model_selection import train_test_split
+from preparacao_modelagem import criar_preparador, PREDITORES
 
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -41,6 +43,22 @@ def preparar(dados):
 def main():
     original = pd.read_csv(ORIGINAL)
     tratada = preparar(original)
+    # Aprende os preenchimentos no treino e aplica as mesmas regras a toda a base.
+    treino, _ = train_test_split(
+        tratada, test_size=0.20, stratify=tratada["Target_Diabetes"], random_state=42
+    )
+    preparador = criar_preparador()
+    preparador.fit(treino[PREDITORES])
+    valores = preparador.transform(tratada[PREDITORES])
+    completa = pd.DataFrame(
+        valores, columns=preparador.get_feature_names_out(), index=tratada.index
+    )
+    completa[["DIABETE4", "Target_Diabetes"]] = tratada[["DIABETE4", "Target_Diabetes"]]
+    if completa.isna().any().any():
+        raise ValueError("Ainda existem ausências após o preenchimento.")
+    for grupo in ("moda", "mediana", "ordinal"):
+        print(grupo, preparador.named_transformers_[grupo].statistics_)
+    tratada = completa
     temporario = TRATADA.with_suffix(".tmp")
     tratada.to_csv(temporario, index=False)
     temporario.replace(TRATADA)
