@@ -1,0 +1,20 @@
+{
+  "etapa": "Avaliação final de modelos fixos, sem treinamento ou seleção de hiperparâmetros",
+  "teste_avaliado": true,
+  "registros_teste": 86468,
+  "semente": 42,
+  "classes_teste": {
+    "0": 71741,
+    "1": 2119,
+    "2": 12608
+  },
+  "sha256_fonte": "6f39b38118dde3005145f5fc84ce4685ac2a0c3705d94188067c5e3aec5a9907",
+  "hashes_modelos": {
+    "Decision Tree": "2715175e53bed31df9903d4e12b336cf9dae490582ffd4a27d2f21ba328c2933",
+    "Random Forest": "87595191a954a73b456369d8e7fc603a3fe6ee406629486786bf3ba15fe13d24",
+    "AdaBoost": "6006378a24ae61e25596fc34b4e0395480f8eb7a339e1f7dd1007b6a147b4fc7"
+  },
+  "sha256_indices_teste": "bea61b9d0f3376cd945d9d9d4520b9a200821408fd32ee0ede98d1eef264d18f",
+  "modelo_selecionado_cv": "Random Forest",
+  "maior_f1_macro_teste": "Random Forest"
+}

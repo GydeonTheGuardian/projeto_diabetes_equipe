@@ -5,8 +5,7 @@ Preenchimentos aprendidos em 80% de treino estratificado, com semente 42.
 
 from pathlib import Path
 import pandas as pd
-from sklearn.model_selection import train_test_split
-from preparacao_modelagem import criar_preparador, PREDITORES
+from preparacao_modelagem import criar_preparador, PREDITORES, separar
 
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -40,13 +39,11 @@ def preparar(dados):
     return base
 
 
-def main():
-    original = pd.read_csv(ORIGINAL)
+def main(original=ORIGINAL, destino=TRATADA):
+    original = pd.read_csv(original)
     tratada = preparar(original)
     # Aprende os preenchimentos no treino e aplica as mesmas regras a toda a base.
-    treino, _ = train_test_split(
-        tratada, test_size=0.20, stratify=tratada["Target_Diabetes"], random_state=42
-    )
+    treino, _ = separar(tratada)
     preparador = criar_preparador()
     preparador.fit(treino[PREDITORES])
     valores = preparador.transform(tratada[PREDITORES])
@@ -59,9 +56,10 @@ def main():
     for grupo in ("moda", "mediana", "ordinal"):
         print(grupo, preparador.named_transformers_[grupo].statistics_)
     tratada = completa
-    temporario = TRATADA.with_suffix(".tmp")
+    destino = Path(destino)
+    temporario = destino.with_suffix(".tmp")
     tratada.to_csv(temporario, index=False)
-    temporario.replace(TRATADA)
+    temporario.replace(destino)
     print(f"Entrada: {len(original)} registros. Saída: {len(tratada)}.")
     print(tratada["Target_Diabetes"].value_counts().sort_index())
 

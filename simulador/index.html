@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulador acadêmico de classificação em sem diabetes, pré-diabetes e diabetes, com três modelos de aprendizado de máquina.">
+  <meta name="theme-color" content="#173e38">
+  <title>Simulador de diabetes | Projeto Big Data</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="pular" href="#perfil">Pular para as perguntas</a>
+  <nav class="barra" aria-label="Navegação principal">
+    <a class="marca" href="#inicio">Projeto <strong>Big Data</strong></a>
+    <a href="#sobre">Sobre os modelos</a>
+  </nav>
+  <main id="inicio">
+    <header class="hero">
+      <p class="disciplina">Tópicos em Big Data em Python</p>
+      <h1>Explore a classificação<br>de diabetes.</h1>
+      <p class="introducao">Responda sobre um perfil e veja como três modelos o classificam: sem diabetes, pré-diabetes ou diabetes.</p>
+      <p class="detalhe-hero">18 atributos de entrada. Random Forest, Decision Tree e AdaBoost.</p>
+    </header>
+    <aside class="aviso" aria-label="Finalidade acadêmica">
+      <strong>Uma demonstração acadêmica, sem valor de diagnóstico.</strong>
+      <p>Os modelos aprenderam com dados dos Estados Unidos e tiveram dificuldade para identificar pré-diabetes. Você pode usar um perfil fictício. As respostas são processadas no seu navegador e não são enviadas nem salvas.</p>
+    </aside>
+    <div class="abertura-formulario">
+      <div><h2>Conte um pouco sobre o perfil</h2><p>Preencha os três grupos abaixo. O IMC é calculado com peso e altura.</p></div>
+      <button type="button" id="exemplo" class="secundario">Usar exemplo fictício</button>
+    </div>
+    <noscript><p class="aviso">Ative o JavaScript para preencher o formulário e executar os modelos.</p></noscript>
+    <form id="perfil" autocomplete="off">
+      <div id="perguntas"></div>
+      <div class="acoes">
+        <p id="resumo-preenchimento">Todos os campos precisam de uma resposta. Use “Não sei” quando disponível.</p>
+        <button type="reset" class="secundario">Limpar respostas</button>
+        <button type="submit" id="prever">Ver previsão</button>
+      </div>
+    </form>
+    <div id="andamento" class="andamento" role="status" aria-live="polite" hidden>
+      <p id="mensagem-andamento">Preparando os três modelos…</p>
+      <progress id="progresso" max="100" value="0">0%</progress>
+      <p class="ajuda">O primeiro uso baixa os modelos e pode demorar um pouco. Suas respostas permanecem neste navegador.</p>
+    </div>
+    <p id="erro" class="erro" role="alert" hidden></p>
+    <section id="resultado" aria-labelledby="titulo-resultado" tabindex="-1" hidden>
+      <div class="resultado-topo">
+        <p>Classe prevista pelo Random Forest</p>
+        <button type="button" id="comparar" class="secundario" aria-controls="comparacao" aria-expanded="false">Ver outros modelos</button>
+      </div>
+      <h2 id="titulo-resultado"></h2>
+      <p id="contexto-resultado"></p>
+      <p class="nota-resultado">No teste do projeto, o Random Forest identificou 254 dos 2.119 registros de pré-diabetes (11,99%). Esta classificação pode estar incorreta e não confirma nem descarta diabetes.</p>
+      <div id="comparacao" hidden>
+        <h3>Como os outros modelos responderam</h3>
+        <p>As mesmas respostas foram usadas nos três modelos.</p>
+        <dl class="previsoes">
+          <div><dt>Decision Tree</dt><dd id="resultado-decision_tree"></dd></div>
+          <div><dt>AdaBoost</dt><dd id="resultado-adaboost"></dd></div>
+        </dl>
+        <p id="concordancia" class="ajuda"></p>
+      </div>
+    </section>
+    <section id="sobre" class="sobre" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">O que está por trás da previsão</h2>
+      <p>Os três modelos usam os 18 atributos selecionados pela equipe. O Random Forest aparece primeiro porque teve o maior F1 macro na validação cruzada com 10 divisões.</p>
+      <details>
+        <summary>Ver desempenho e método do projeto</summary>
+        <div class="conteudo-detalhes">
+          <div class="tabela-rolagem"><table>
+            <caption>F1 macro dos modelos finais</caption>
+            <thead><tr><th scope="col">Modelo</th><th scope="col">Validação cruzada</th><th scope="col">Teste</th></tr></thead>
+            <tbody><tr><th scope="row">Random Forest</th><td>0,4298</td><td>0,4292</td></tr><tr><th scope="row">Decision Tree</th><td>0,4124</td><td>0,4065</td></tr><tr><th scope="row">AdaBoost</th><td>0,4206</td><td>0,4175</td></tr></tbody>
+          </table></div>
+          <p>A base tratada tem 432.339 registros. A divisão estratificada reservou 80% para treino e 20% para teste. O Random Oversampling foi aplicado ao treino, inclusive dentro de cada fold. As configurações foram selecionadas por Grid Search e F1 macro.</p>
+          <p>O teste final manteve os 86.468 registros sem balanceamento. F1 macro é uma medida de desempenho do conjunto, e não uma chance individual de ter diabetes.</p>
+          <p>O alvo é autorrelatado e, conforme a definição deste projeto, a classe diabetes inclui os registros de diabetes gestacional. O desempenho em usuários brasileiros não foi validado.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Entenda as perguntas e a renda em reais</summary>
+        <div class="conteudo-detalhes">
+          <p>As perguntas aproximam as categorias da pesquisa BRFSS 2023. Respostas “Não sei” seguem o tratamento de ausências definido pela equipe. Peso e altura produzem o IMC com duas casas decimais.</p>
+          <p>A renda mensal do domicílio usa a adaptação do simulador anterior: faixas aproximadas a partir da PNAD Contínua 2023, associadas às sete categorias de renda da base. Não se trata de conversão cambial nem de validação para o Brasil.</p>
+          <p>O conceito de cobertura de saúde e as categorias de escolaridade também têm equivalência limitada entre os dois países.</p>
+          <p>Referências: <a href="https://www.cdc.gov/brfss/annual_data/2023/pdf/2023-calculated-variables-version4-508.pdf" target="_blank" rel="noopener noreferrer">Dicionário de variáveis do BRFSS</a> e <a href="https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/Visita/Visita_1/" target="_blank" rel="noopener noreferrer">microdados da PNAD Contínua</a>.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer>Projeto da disciplina Tópicos em Big Data em Python. Demonstração para fins educacionais.</footer>
+</body>
+</html>

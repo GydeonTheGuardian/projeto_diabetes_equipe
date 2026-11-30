@@ -1,0 +1,340 @@
+{
+  "formato": 1,
+  "classes": [
+    "Sem diabetes",
+    "Pré-diabetes",
+    "Diabetes"
+  ],
+  "principal": "random_forest",
+  "modelos": [
+    {
+      "chave": "decision_tree",
+      "nome": "Decision Tree",
+      "tipo": "arvores",
+      "arvores": 1,
+      "partes": [
+        {
+          "arquivo": "modelos/decision_tree_00.bin.gz",
+          "sha256": "fbfa872a575a92b54e8e6e9967117ba92c1f5d64e3e2361105c276080c78ecff",
+          "bytes": 591
+        }
+      ],
+      "pesos": [],
+      "sha256_joblib": "2715175e53bed31df9903d4e12b336cf9dae490582ffd4a27d2f21ba328c2933",
+      "f1_macro_cv": 0.4124248016694828,
+      "f1_macro_teste": 0.4065463521210208,
+      "hiperparametros": {
+        "criterion": "gini",
+        "max_depth": 4,
+        "min_samples_leaf": 1
+      }
+    },
+    {
+      "chave": "random_forest",
+      "nome": "Random Forest",
+      "tipo": "arvores",
+      "arvores": 500,
+      "partes": [
+        {
+          "arquivo": "modelos/random_forest_00.bin.gz",
+          "sha256": "d13dc923d547df61fd9781b177709631d0a9923b7a26325790be3842f47bc15d",
+          "bytes": 1611782
+        },
+        {
+          "arquivo": "modelos/random_forest_01.bin.gz",
+          "sha256": "8d495df5d34b198f217dff1751930e89410def46eee2086615469e8c091bb164",
+          "bytes": 1616470
+        },
+        {
+          "arquivo": "modelos/random_forest_02.bin.gz",
+          "sha256": "fb06cf41d46919c3470508863d6574b8e20891864e4114c30873715d8db08c3c",
+          "bytes": 1632846
+        },
+        {
+          "arquivo": "modelos/random_forest_03.bin.gz",
+          "sha256": "1a63c49ece06abf27035a78a65469ed107a5fa280607261622d5b009d255d980",
+          "bytes": 1621722
+        },
+        {
+          "arquivo": "modelos/random_forest_04.bin.gz",
+          "sha256": "f2ecca3d2cdb1b4318c0be660a1c7ee1b96534790ea365b9185b329da7fb8c7b",
+          "bytes": 1589851
+        },
+        {
+          "arquivo": "modelos/random_forest_05.bin.gz",
+          "sha256": "8722537122633c13846b2a275e08d405efc7de9f6cd9e143d79333a247cf3755",
+          "bytes": 1649643
+        },
+        {
+          "arquivo": "modelos/random_forest_06.bin.gz",
+          "sha256": "44da57df501d3c71324149eaaff363e0a362dde5740fda1aeca401c93f05b06a",
+          "bytes": 1666970
+        },
+        {
+          "arquivo": "modelos/random_forest_07.bin.gz",
+          "sha256": "4acb3bd10c0edc02562d2e353996d3b0eb28bc4b4b1035941fb2512584f6d16c",
+          "bytes": 1625417
+        },
+        {
+          "arquivo": "modelos/random_forest_08.bin.gz",
+          "sha256": "54bfb7307e1aaabc0367fe85b61cc253b841fb6caac13c4ea7d06bb5e3ffd6de",
+          "bytes": 1623071
+        },
+        {
+          "arquivo": "modelos/random_forest_09.bin.gz",
+          "sha256": "eb3e7bd46504acb9f323ef5398c155930e01a32add8497bb57f53b9fe17e1f43",
+          "bytes": 1597501
+        },
+        {
+          "arquivo": "modelos/random_forest_10.bin.gz",
+          "sha256": "38f57913d525703f162f93e51523a7c9166d85cf415d4fb1b939974a3b2fa7b6",
+          "bytes": 1635083
+        },
+        {
+          "arquivo": "modelos/random_forest_11.bin.gz",
+          "sha256": "5393bdf63d28acabe9046eedb047e3436b3f59627b6b9c8fac152624aa94966e",
+          "bytes": 1620294
+        },
+        {
+          "arquivo": "modelos/random_forest_12.bin.gz",
+          "sha256": "796f604d926bb8254b8c5897e2ce110d56249461d341177b87834e9c0afeb3eb",
+          "bytes": 1614177
+        },
+        {
+          "arquivo": "modelos/random_forest_13.bin.gz",
+          "sha256": "5a201765bbe60d082c3c81b22dad35b06e5f44a32c658ca1113d07b677cd95b1",
+          "bytes": 1628680
+        },
+        {
+          "arquivo": "modelos/random_forest_14.bin.gz",
+          "sha256": "229c478977c948ddcb1a12e79b845a733687071ae2af9ef5e287dce41d945dfd",
+          "bytes": 1602290
+        },
+        {
+          "arquivo": "modelos/random_forest_15.bin.gz",
+          "sha256": "0e641f93b4d90ed6cad81953e01435bb16830cb166be95b8d782e8fdae7510a8",
+          "bytes": 1635960
+        },
+        {
+          "arquivo": "modelos/random_forest_16.bin.gz",
+          "sha256": "3f0f19a4698ff8dbfa72b661ef111658c465110615351ccf27a8f9dc91d6ac90",
+          "bytes": 1620377
+        },
+        {
+          "arquivo": "modelos/random_forest_17.bin.gz",
+          "sha256": "2b2dd2f023595c1bb99e887dcc78514f25ddda7509602b8d9990cf54ad32f085",
+          "bytes": 1626020
+        },
+        {
+          "arquivo": "modelos/random_forest_18.bin.gz",
+          "sha256": "c76f90909cbbee420d5918cb7a383614df91ce34bfe321249928b27129cde40d",
+          "bytes": 1639980
+        },
+        {
+          "arquivo": "modelos/random_forest_19.bin.gz",
+          "sha256": "f0c48afe85f0ec8f1068184237d2a91fb9a379c9b169451604f472bd7d28b8e0",
+          "bytes": 1621177
+        }
+      ],
+      "pesos": [],
+      "sha256_joblib": "87595191a954a73b456369d8e7fc603a3fe6ee406629486786bf3ba15fe13d24",
+      "f1_macro_cv": 0.4298137510312272,
+      "f1_macro_teste": 0.4291855244823777,
+      "hiperparametros": {
+        "criterion": "entropy",
+        "max_depth": 16,
+        "max_features": "sqrt",
+        "min_samples_leaf": 10,
+        "n_estimators": 500
+      }
+    },
+    {
+      "chave": "adaboost",
+      "nome": "AdaBoost",
+      "tipo": "adaboost",
+      "arvores": 50,
+      "partes": [
+        {
+          "arquivo": "modelos/adaboost_00.bin.gz",
+          "sha256": "d02241997a09f705995cc2d572140c4b213fa06de785beefa4412754abb2cd77",
+          "bytes": 1480
+        },
+        {
+          "arquivo": "modelos/adaboost_01.bin.gz",
+          "sha256": "0785328a409c4f33a26a8d376a94e09c41b634d11a8c8475c266ff72c9cb4cbd",
+          "bytes": 1526
+        }
+      ],
+      "pesos": [
+        0.05050337913115688,
+        0.045453041218041085,
+        0.03832232697038773,
+        0.03901064275950172,
+        0.035618628605446005,
+        0.0359443808823909,
+        0.03289842434605999,
+        0.029629470466357794,
+        0.03408922724526009,
+        0.03063473387794531,
+        0.02918182426067785,
+        0.026263641834609965,
+        0.030059213758425435,
+        0.030551292336829235,
+        0.0243774787823554,
+        0.028537299548053553,
+        0.027869028665112722,
+        0.02412592135415831,
+        0.026528422598131055,
+        0.026961972881662122,
+        0.023708609316002344,
+        0.024792086061466063,
+        0.025299773395056485,
+        0.027718209731502404,
+        0.01985013595557035,
+        0.02093357766380807,
+        0.024293533315416213,
+        0.019925087192097048,
+        0.018658251177321273,
+        0.019911170172957696,
+        0.023796584239597737,
+        0.020810422843122785,
+        0.020977850675499978,
+        0.02710493602993897,
+        0.018188864477842206,
+        0.01996287315156859,
+        0.022140811740724804,
+        0.016745775516979356,
+        0.015071197965281447,
+        0.018172787909867618,
+        0.01990523188390055,
+        0.015466194848311,
+        0.01971535194370654,
+        0.017268283780227624,
+        0.021104945270308824,
+        0.021027748218835175,
+        0.02047345001322472,
+        0.013463593336411672,
+        0.016498899542953496,
+        0.015681358108735867
+      ],
+      "sha256_joblib": "6006378a24ae61e25596fc34b4e0395480f8eb7a339e1f7dd1007b6a147b4fc7",
+      "f1_macro_cv": 0.4206360171745963,
+      "f1_macro_teste": 0.4174997777604956,
+      "hiperparametros": {
+        "learning_rate": 0.1,
+        "n_estimators": 50
+      }
+    }
+  ],
+  "preparacao": {
+    "preditores": [
+      "_RFHYPE6",
+      "GENHLTH",
+      "_MICHD",
+      "CVDSTRK3",
+      "DIFFWALK",
+      "EXERANY2",
+      "SMOKE100",
+      "HasHealthcare",
+      "MEDCOST1",
+      "BMI",
+      "MENTHLTH",
+      "PHYSHLTH",
+      "_AGEG5YR",
+      "_EDUCAG",
+      "_RFCHOL3",
+      "_INCOMG1",
+      "_CHOLCH3",
+      "_SEX"
+    ],
+    "preenchimentos": {
+      "_RFHYPE6": 1.0,
+      "GENHLTH": 3.0,
+      "_MICHD": 2.0,
+      "CVDSTRK3": 2.0,
+      "DIFFWALK": 2.0,
+      "EXERANY2": 1.0,
+      "SMOKE100": 2.0,
+      "HasHealthcare": 1.0,
+      "MEDCOST1": 2.0,
+      "BMI": 27.4,
+      "MENTHLTH": 0.0,
+      "PHYSHLTH": 0.0,
+      "_AGEG5YR": 8.0,
+      "_EDUCAG": 3.0
+    },
+    "categorias": {
+      "_RFCHOL3": [
+        -1.0,
+        1.0,
+        2.0
+      ],
+      "_INCOMG1": [
+        -1.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0
+      ],
+      "_CHOLCH3": [
+        -1.0,
+        1.0,
+        2.0,
+        3.0
+      ]
+    },
+    "ordem_numericas": [
+      "_RFHYPE6",
+      "GENHLTH",
+      "_MICHD",
+      "CVDSTRK3",
+      "DIFFWALK",
+      "EXERANY2",
+      "SMOKE100",
+      "HasHealthcare",
+      "MEDCOST1",
+      "BMI",
+      "MENTHLTH",
+      "PHYSHLTH",
+      "_AGEG5YR",
+      "_EDUCAG"
+    ],
+    "sexo": "_SEX",
+    "entradas_transformadas": [
+      "_RFHYPE6",
+      "GENHLTH",
+      "_MICHD",
+      "CVDSTRK3",
+      "DIFFWALK",
+      "EXERANY2",
+      "SMOKE100",
+      "HasHealthcare",
+      "MEDCOST1",
+      "BMI",
+      "MENTHLTH",
+      "PHYSHLTH",
+      "_AGEG5YR",
+      "_EDUCAG",
+      "_RFCHOL3_-1.0",
+      "_RFCHOL3_1.0",
+      "_RFCHOL3_2.0",
+      "_INCOMG1_-1.0",
+      "_INCOMG1_1.0",
+      "_INCOMG1_2.0",
+      "_INCOMG1_3.0",
+      "_INCOMG1_4.0",
+      "_INCOMG1_5.0",
+      "_INCOMG1_6.0",
+      "_INCOMG1_7.0",
+      "_CHOLCH3_-1.0",
+      "_CHOLCH3_1.0",
+      "_CHOLCH3_2.0",
+      "_CHOLCH3_3.0",
+      "_SEX"
+    ]
+  },
+  "fonte_codigos": "https://www.cdc.gov/brfss/annual_data/2023/pdf/2023-calculated-variables-version4-508.pdf"
+}

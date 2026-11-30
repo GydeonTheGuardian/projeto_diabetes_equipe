@@ -6,6 +6,8 @@ modelo e ajuste-o nos dados brutos de treino de cada fold.
 
 
 import numpy as np
+from pathlib import Path
+from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
@@ -18,6 +20,15 @@ MEDIANA = ["BMI", "MENTHLTH", "PHYSHLTH"]
 ORDINAIS = ["_AGEG5YR", "_EDUCAG"]
 DESCONHECIDOS = ["_RFCHOL3", "_INCOMG1", "_CHOLCH3"]
 PREDITORES = [*MODA, *MEDIANA, *ORDINAIS, *DESCONHECIDOS, "_SEX"]
+RAIZ = Path(__file__).resolve().parent.parent
+ALVO = "Target_Diabetes"
+SEMENTE = 42
+
+
+def separar(base):
+    """Reproduz a divisão fixa de 80% para treino e 20% para teste."""
+    return train_test_split(base, test_size=0.20, stratify=base[ALVO],
+                            random_state=SEMENTE)
 
 
 def categoria_central_inferior(valores):

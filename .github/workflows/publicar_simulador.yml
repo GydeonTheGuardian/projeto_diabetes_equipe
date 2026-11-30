@@ -1,0 +1,40 @@
+name: Publicar simulador no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'simulador/**'
+      - '.github/workflows/publicar_simulador.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Obter somente os arquivos do site
+        uses: actions/checkout@v6
+        with:
+          lfs: false
+          sparse-checkout: simulador
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+      - name: Preparar site estático
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: simulador
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

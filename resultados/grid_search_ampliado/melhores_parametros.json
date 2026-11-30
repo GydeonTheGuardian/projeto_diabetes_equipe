@@ -1,0 +1,78 @@
+{
+  "Decision Tree": {
+    "melhores_parametros_grade": {
+      "criterion": "gini",
+      "max_depth": 4,
+      "min_samples_leaf": 1
+    },
+    "f1_macro_grade": 0.4124248016694828,
+    "f1_macro_inicial": 0.3895881768649792,
+    "origem_selecionada": "Grid Search",
+    "parametros_modelo_salvo": {
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 4,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    },
+    "arquivo_modelo": "modelos/decision_tree_selecionado.joblib"
+  },
+  "Random Forest": {
+    "melhores_parametros_grade": {
+      "criterion": "entropy",
+      "max_depth": 16,
+      "max_features": "sqrt",
+      "min_samples_leaf": 10,
+      "n_estimators": 500
+    },
+    "f1_macro_grade": 0.4298137510312272,
+    "f1_macro_inicial": 0.4143671164526187,
+    "origem_selecionada": "Grid Search",
+    "parametros_modelo_salvo": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "entropy",
+      "max_depth": 16,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 10,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 500,
+      "n_jobs": 8,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "arquivo_modelo": "modelos/random_forest_selecionado.joblib"
+  },
+  "AdaBoost": {
+    "melhores_parametros_grade": {
+      "learning_rate": 0.1,
+      "n_estimators": 50
+    },
+    "f1_macro_grade": 0.4206360171745963,
+    "f1_macro_inicial": 0.4159035633871403,
+    "origem_selecionada": "Grid Search",
+    "parametros_modelo_salvo": {
+      "estimator": null,
+      "learning_rate": 0.1,
+      "n_estimators": 50,
+      "random_state": 42
+    },
+    "arquivo_modelo": "modelos/adaboost_selecionado.joblib"
+  }
+}

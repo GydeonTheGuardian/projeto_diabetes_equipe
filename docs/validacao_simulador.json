@@ -1,0 +1,14 @@
+{
+  "concluido": true,
+  "perfis": 86498,
+  "previsoes": 259494,
+  "divergencias_classes": 0,
+  "maiorDiferenca": 4.440892098500626e-16,
+  "verificacoes": [
+    "categorias do formulário",
+    "IMC",
+    "limites dos dias",
+    "respostas não informadas",
+    "três modelos finais"
+  ]
+}

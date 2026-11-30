@@ -1,0 +1,90 @@
+{
+  "sha256_fonte": "6f39b38118dde3005145f5fc84ce4685ac2a0c3705d94188067c5e3aec5a9907",
+  "semente": 42,
+  "n_splits": 10,
+  "metrica_principal": "f1_macro",
+  "grades": {
+    "Decision Tree": {
+      "modelo__max_depth": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        null
+      ],
+      "modelo__criterion": [
+        "gini",
+        "entropy"
+      ],
+      "modelo__min_samples_leaf": [
+        1,
+        5,
+        10
+      ]
+    },
+    "Random Forest": [
+      {
+        "modelo__n_estimators": [
+          50,
+          100,
+          500
+        ],
+        "modelo__criterion": [
+          "gini",
+          "entropy"
+        ],
+        "modelo__max_features": [
+          "sqrt",
+          "log2"
+        ],
+        "modelo__max_depth": [
+          16
+        ],
+        "modelo__min_samples_leaf": [
+          10
+        ]
+      },
+      {
+        "modelo__n_estimators": [
+          100
+        ],
+        "modelo__criterion": [
+          "gini"
+        ],
+        "modelo__max_features": [
+          "sqrt"
+        ],
+        "modelo__max_depth": [
+          null
+        ],
+        "modelo__min_samples_leaf": [
+          1
+        ]
+      }
+    ],
+    "AdaBoost": {
+      "modelo__n_estimators": [
+        50,
+        100
+      ],
+      "modelo__learning_rate": [
+        0.01,
+        0.1,
+        1.0
+      ]
+    }
+  },
+  "combinacoes": 55,
+  "avaliacoes_cv": 550,
+  "registros_treino": 345871,
+  "registros_teste_reservados": 86468,
+  "teste_avaliado": false,
+  "tarefas_paralelas": 4,
+  "tarefas_random_forest": 2,
+  "threads_random_forest": 8,
+  "procedimento": "Preenchimento e Random Oversampling dentro do pipeline de cada fold",
+  "selecao": "Maior F1 macro entre configuração inicial e melhor da grade",
+  "assinatura": "4a2e8e193bfd1e5e091ff50fb135fcdeadf75e25e995f8873e95e4c946c07fff",
+  "concluido": true
+}
